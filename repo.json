@@ -1,0 +1,23 @@
+{
+  "packages": [
+    {
+      "id": "io.github.alekspere.hawebos",
+      "title": "Home Assistant TV",
+      "shortDescription": "Open your existing Home Assistant dashboard in native Chromium on LG webOS.",
+      "iconUri": "https://raw.githubusercontent.com/alekspere/home-assistant-webos/v1.0.0/app/icon.png",
+      "manifest": {
+        "id": "io.github.alekspere.hawebos",
+        "title": "Home Assistant TV",
+        "version": "1.0.0",
+        "appDescription": "Open your existing Home Assistant dashboard in native Chromium on LG webOS.",
+        "iconUri": "https://raw.githubusercontent.com/alekspere/home-assistant-webos/v1.0.0/app/icon.png",
+        "sourceUrl": "https://github.com/alekspere/home-assistant-webos",
+        "ipkUrl": "https://github.com/alekspere/home-assistant-webos/releases/download/v1.0.0/io.github.alekspere.hawebos_1.0.0_all.ipk",
+        "ipkHash": {
+          "sha256": "875293e88f6941398ec584397c7847e63c055b943bee145dcf0bec92a5966c70"
+        },
+        "ipkSize": 6074
+      }
+    }
+  ]
+}
