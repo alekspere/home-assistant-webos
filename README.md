@@ -1,6 +1,6 @@
 # Home Assistant TV
 
-Open your existing Home Assistant dashboard directly from the LG webOS launcher. The app uses the modern native [Chromium Browser](https://github.com/sarahahzub/WebOS-Chromium) available through Homebrew Channel.
+An unofficial community launcher for opening your existing Home Assistant dashboard directly from the LG webOS launcher. The app uses the modern native [Chromium Browser](https://github.com/sarahahzub/WebOS-Chromium) available through Homebrew Channel.
 
 ## Install
 
@@ -36,7 +36,7 @@ Requires Node.js and the LG webOS CLI. From the repository directory:
 npm exec --yes --package=@webos-tools/cli@3.2.6 -- ares-package --no-minify --outdir dist app
 ```
 
-The resulting `dist/io.github.alekspere.hawebos_1.0.0_all.ipk` can be installed from Glasshouse or with `ares-install`.
+The resulting `dist/io.github.alekspere.hawebos_<version>_all.ipk` can be installed from Glasshouse or with `ares-install`.
 
 Version tags trigger a GitHub release and refresh the Glasshouse catalog.
 
@@ -45,3 +45,7 @@ Version tags trigger a GitHub release and refresh the Glasshouse catalog.
 The native Chromium port supports webOS 4.4 and newer. This launcher has been developed using an LG CX running webOS 5.6.2. Browser startup and performance depend on the TV's available memory and the dashboard's complexity.
 
 This is an independent, unofficial launcher. Home Assistant and Chromium Browser are separate projects.
+
+## Branding
+
+The app's icon uses the official [Home Assistant logomark](https://github.com/home-assistant/assets/tree/master/logo), resized for webOS. The Home Assistant name and logo are trademarks of the Open Home Foundation. The logo is subject to the [Home Assistant branding guidelines](https://contributors.home-assistant.io/brand/name-and-logo/); the project's MIT license applies to its own code.

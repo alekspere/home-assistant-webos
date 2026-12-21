@@ -1,14 +1,14 @@
 {
   "id": "io.github.alekspere.hawebos",
-  "version": "1.0.0",
+  "version": "1.0.1",
   "vendor": "alekspere",
   "type": "web",
   "main": "index.html",
   "title": "Home Assistant TV",
-  "appDescription": "Open your existing Home Assistant dashboard in native Chromium on LG webOS.",
+  "appDescription": "Unofficial community launcher for your existing Home Assistant dashboard in native Chromium on LG webOS.",
   "icon": "icon.png",
   "largeIcon": "largeIcon.png",
-  "iconColor": "#006b85",
+  "iconColor": "#ffffff",
   "bgColor": "#101820",
   "requiredACG": ["application.launcher"],
   "resolution": "1280x720"
