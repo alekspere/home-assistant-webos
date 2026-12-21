@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Home Assistant TV</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main>
+    <header><img src="largeIcon.png" alt=""><h1>Home Assistant TV</h1></header>
+    <form id="configuration" hidden>
+      <label for="address">Home Assistant URL</label>
+      <input id="address" type="url" placeholder="https://homeassistant.example" required autocomplete="off" spellcheck="false">
+      <button type="submit">Open dashboard</button>
+      <p class="hint">Your address is saved on this TV.</p>
+    </form>
+    <p id="status" role="status" aria-live="polite">Opening Home Assistant…</p>
+    <div id="actions" hidden>
+      <button type="button" id="retry">Try again</button>
+      <button type="button" id="configure">Change URL</button>
+    </div>
+  </main>
+  <script src="launcher.js"></script>
+</body>
+</html>

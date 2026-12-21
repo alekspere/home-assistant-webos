@@ -1,0 +1,50 @@
+name: Publish webOS IPK
+on:
+  push:
+    tags: ['v*']
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate version and build
+        run: |
+          node --check app/launcher.js
+          node --test tests/*.test.js
+          version=$(node -p "require('./app/appinfo.json').version")
+          test "$GITHUB_REF_NAME" = "v$version"
+          npm exec --yes --package=@webos-tools/cli@3.2.6 -- ares-package --no-minify --outdir dist app
+          echo "PACKAGE=io.github.alekspere.hawebos_${version}_all.ipk" >> "$GITHUB_ENV"
+      - name: Publish release and generate catalog
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          if gh release view "$GITHUB_REF_NAME" >/dev/null 2>&1; then
+            gh release download "$GITHUB_REF_NAME" --pattern "$PACKAGE" --dir dist --clobber
+          else
+            gh release create "$GITHUB_REF_NAME" "dist/$PACKAGE" --verify-tag --title "Home Assistant TV $GITHUB_REF_NAME" --generate-notes
+          fi
+          python3 scripts/catalog.py "$GITHUB_REPOSITORY" "dist/$PACKAGE" "$RUNNER_TEMP/repo.json"
+      - name: Refresh Glasshouse catalog
+        run: |
+          git fetch origin main
+          git switch -C main origin/main
+          cp "$RUNNER_TEMP/repo.json" repo.json
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add repo.json
+          if ! git diff --cached --quiet; then
+            git commit -m "Publish Glasshouse catalog for $GITHUB_REF_NAME"
+            git push origin main
+          fi
